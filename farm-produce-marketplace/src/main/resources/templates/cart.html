@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Your Cart</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<div class="container">
+    <div class="nav">
+        <a class="brand" th:href="@{/}"><div class="logo"></div><span>Farm Fresh</span></a>
+        <div style="display:flex; gap:10px;">
+            <a class="btn secondary" th:href="@{/}">Continue shopping</a>
+            <a class="btn" th:href="@{/checkout}">Checkout</a>
+        </div>
+    </div>
+
+    <table class="table" th:if="${#maps.size(items) > 0}">
+        <thead>
+        <tr>
+            <th>Product</th>
+            <th>Price</th>
+            <th>Qty</th>
+            <th>Subtotal</th>
+            <th></th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="entry : ${items}">
+            <td><strong th:text="${entry.key.name}"></strong></td>
+            <td th:text="${#numbers.formatDecimal(entry.key.price, 1, 'COMMA', 2, 'POINT')}"></td>
+            <td th:text="${entry.value}"></td>
+            <td th:text="${#numbers.formatDecimal(entry.key.price * entry.value, 1, 'COMMA', 2, 'POINT')}"></td>
+            <td>
+                <form th:action="@{'/cart/remove/' + ${entry.key.id}}" method="post">
+                    <button class="btn secondary" type="submit">Remove</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+    <div th:if="${#maps.size(items) == 0}" style="text-align:center; margin:40px 0; color:#666;">
+        Your cart is empty.
+    </div>
+
+    <div style="display:flex; align-items:center; justify-content:space-between; margin-top:14px;">
+        <form th:action="@{/cart/clear}" method="post">
+            <button class="btn secondary" type="submit">Clear cart</button>
+        </form>
+        <div style="font-size:18px; font-weight:800;">Total: <span class="price" th:text="${#numbers.formatDecimal(total, 1, 'COMMA', 2, 'POINT')}"></span></div>
+    </div>
+
+    <div style="margin-top:14px;">
+        <a class="btn" th:href="@{/checkout}">Proceed to checkout</a>
+    </div>
+
+</div>
+</body>
+</html>
+
+

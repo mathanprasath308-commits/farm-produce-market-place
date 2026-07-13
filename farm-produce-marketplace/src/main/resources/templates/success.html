@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Order Success</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<div class="container" th:if="${order != null}">
+    <div class="nav">
+        <a class="brand" th:href="@{/}"><div class="logo"></div><span>Farm Fresh</span></a>
+        <div style="display:flex; gap:10px;">
+            <a class="btn" th:href="@{/}">Shop more</a>
+        </div>
+    </div>
+
+    <div class="hero" style="grid-template-columns:1fr; text-align:center;">
+        <div>
+            <h1>Thanks for your order! 🎉</h1>
+            <p>Order <strong th:text="${order.id}"></strong> is confirmed and will be shipped to:</p>
+            <p style="font-weight:600;" th:text="${order.shippingAddress}"></p>
+            <p>Total paid: <span class="price" th:text="${#numbers.formatDecimal(order.total, 1, 'COMMA', 2, 'POINT')}"></span></p>
+        </div>
+    </div>
+</div>
+
+<div class="container" th:if="${order == null}">
+    <p>Order not found.</p>
+    <a class="btn" th:href="@{/}">Back home</a>
+    </div>
+</body>
+</html>
+
+

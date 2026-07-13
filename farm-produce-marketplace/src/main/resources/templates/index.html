@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Farm Produce Marketplace</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<div class="container">
+    <div class="nav">
+        <a class="brand" th:href="@{/}">
+            <div class="logo"></div>
+            <span>Farm Fresh</span>
+        </a>
+        <div style="display:flex; gap:10px;">
+            <a class="btn secondary" th:href="@{/products/new}">Add Product</a>
+            <a class="btn" th:href="@{/cart}">Cart</a>
+        </div>
+    </div>
+
+    <section class="hero">
+        <div>
+            <h1>Fresh from local farms to your table</h1>
+            <p>Browse seasonal fruits, vegetables, and organic goods grown by nearby farmers.</p>
+            <form class="search" th:action="@{/}" method="get">
+                <input type="text" name="q" placeholder="Search farm produce..." th:value="${q}">
+                <button class="btn" type="submit">Search</button>
+            </form>
+        </div>
+        <div>
+            <img alt="fresh produce" src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=1200&auto=format&fit=crop" style="width:100%; height:260px; object-fit:cover; border-radius:14px; box-shadow:0 20px 40px rgba(0,0,0,0.12);">
+        </div>
+    </section>
+
+    <div class="grid">
+        <div class="card" th:each="p : ${productsPage.content}">
+            <img th:if="${p.imageUrl != null && !#strings.isEmpty(p.imageUrl)}" th:src="${p.imageUrl}" alt="product">
+            <img th:if="${p.imageUrl == null || #strings.isEmpty(p.imageUrl)}" src="https://images.unsplash.com/photo-1461354464878-ad92f492a5a0?q=80&w=1200&auto=format&fit=crop" alt="placeholder">
+            <div class="content">
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+                    <strong th:text="${p.name}">Apple</strong>
+                    <span class="price" th:text="${#numbers.formatDecimal(p.price, 1, 'COMMA', 2, 'POINT')}"></span>
+                </div>
+                <div class="stock" th:text="'In stock: ' + ${p.stock}"></div>
+                <p style="margin:4px 0 8px; color:#444; min-height:36px;" th:text="${p.description}"></p>
+                <div style="display:flex; gap:10px; align-items:center;">
+                    <form th:action="@{'/cart/add/' + ${p.id}}" method="post" style="display:flex; gap:8px; align-items:center;">
+                        <input type="number" name="quantity" min="1" value="1" style="width:74px;">
+                        <button class="btn" type="submit">Add to cart</button>
+                    </form>
+                    <a class="btn link" th:href="@{'/products/' + ${p.id} + '/edit'}">Edit</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div style="display:flex; justify-content:center; gap:8px; margin:16px 0;">
+        <a class="btn secondary"
+           th:href="@{/(page=${page - 1}, size=${size}, q=${q})}"
+           th:if="${page > 0}">Previous</a>
+        <span style="align-self:center; font-weight:600;" th:text="${page + 1} + ' / ' + (${totalPages} == 0 ? 1 : ${totalPages})">1 / 1</span>
+        <a class="btn secondary"
+           th:href="@{/(page=${page + 1}, size=${size}, q=${q})}"
+           th:if="${page + 1 < totalPages}">Next</a>
+    </div>
+
+    <div class="footer">© <span th:text="${#dates.format(#dates.createNow(), 'yyyy')}"></span> Farm Fresh — locally grown goodness</div>
+</div>
+</body>
+</html>
+
+

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Checkout</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<div class="container">
+    <div class="nav">
+        <a class="brand" th:href="@{/}"><div class="logo"></div><span>Farm Fresh</span></a>
+        <div style="display:flex; gap:10px;">
+            <a class="btn secondary" th:href="@{/cart}">Back to cart</a>
+        </div>
+    </div>
+
+    <h2 style="margin:6px 0 12px;">Checkout</h2>
+    <form method="post" th:action="@{/checkout}" th:object="${order}">
+        <div class="row">
+            <div>
+                <label for="customerName">Full name</label>
+                <input id="customerName" type="text" th:field="*{customerName}" required>
+            </div>
+            <div>
+                <label for="customerEmail">Email</label>
+                <input id="customerEmail" type="email" th:field="*{customerEmail}" required>
+            </div>
+        </div>
+        <label for="shippingAddress">Shipping address</label>
+        <textarea id="shippingAddress" rows="4" th:field="*{shippingAddress}" required></textarea>
+        <div style="margin-top:14px; display:flex; gap:10px;">
+            <button class="btn" type="submit">Place order</button>
+            <a class="btn secondary" th:href="@{/cart}">Cancel</a>
+        </div>
+    </form>
+</div>
+</body>
+</html>
+
+
